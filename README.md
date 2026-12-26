@@ -60,11 +60,11 @@ BOTARENA_OUTPUT=./output node main.ts   # local hand-in check
    order table. Each step shows why the order was won or lost. The seed
    and log hash are set large, and *Verify determinism* re-runs the seed
    and compares hashes.
-3. **Leaderboard** — round-robin of all six built-in bots, each pair in
+3. **Leaderboard** — round-robin of all nine built-in bots, each pair in
    both seat orders on the same seed, with wins, draws, losses, league
    points (3 per win, 1 per draw) and average score.
-4. **Version comparison** — run version X and version Y (Taktik v1 vs
-   Taktik v2 by default) against the same three opponents on the same
+4. **Version comparison** — run version X and version Y (Taktik v2, the old
+   tuned bot, vs Skalp, the pro scalper, by default) against the same three opponents on the same
    seeds; see the score difference per opponent and the orders where the
    result changed, biggest swings first.
 5. **Developer** — the bot interface with a worked example, a slider bot
@@ -75,8 +75,19 @@ BOTARENA_OUTPUT=./output node main.ts   # local hand-in check
 
 All deterministic; none reads the clock or `Math.random`.
 
+Six classic bots, then a pro desk of three built the way a professional
+scalping / market-making desk on a large exchange thinks, translated
+into this duel: capacity is inventory, the ceiling is the best price
+the tape will pay, the opponent's revealed bids are the tape, and a win
+is a fill. The pro bots read only revealed history — a counterparty's
+spent capacity is inferred from revealed winners, as a desk infers
+inventory from prints.
+
 | Bot | How it bids |
 | --- | --- |
+| Skalp | Pro scalper: fits two pricing models to the opponent's tape, undercuts the predicted fill by the minimum increment (none needed from Seat A, it wins ties), refuses fills under its inventory shadow price, and quotes the full ceiling when the counterparty is out of inventory or their tape says they pass |
+| Maker | Market maker: one reservation quote skewed by inventory, spread widened by ceiling volatility, per-order risk cap |
+| Regime | Regime scalper: momentum/mean-reversion switch on ceiling quality, opponent-aggression read, drawdown guard |
 | Sprint | Cost + 1, to win volume; burns capacity fast |
 | Marge | For margin, about 3 profit per unit, or passes |
 | Taktik v1 | Adapts its shade to capacity left vs orders left |
@@ -84,12 +95,16 @@ All deterministic; none reads the clock or `Math.random`.
 | Zufall-fix | Seeded pseudo-random share of the room; replayable |
 | Sniper | Only on fat ceilings, 3.4+ profit per unit |
 
-On seed 42 the round-robin finishes Marge 30 pts, Sniper 24, Taktik v2
-18, Taktik v1 12, Zufall-fix 6, Sprint 0 — Sprint's cheap wins starve it
-of capacity while Marge keeps hers for orders that pay. And Taktik v2
-outscores v1 by 349 over 15 duels each against Sprint, Marge and
-Zufall-fix on seeds 42, 7, 99, 1234, 2026. Change the seed and check:
-every number in the app is computed live from the seed shown.
+On seed 42 the 72-duel round-robin finishes Regime 48 pts, Skalp 42,
+Marge 36, Sniper 30, Maker 24, Taktik v2 18, Taktik v1 12, Zufall-fix
+6, Sprint 0. Head-to-head over 400 seeds Skalp beats Marge, the old
+champion, 124.1 to 66.5 on average and wins 93.8% of duels; against
+the whole field over 200 seeds per pairing the pro desk averages
+Skalp 168.9, Regime 170.2 and Maker 152.1 against about 70-78
+conceded. Version comparison shows the rebuild plainly: Skalp
+outscores Taktik v2 by 1,731 over 15 duels each against Sprint, Marge
+and Zufall-fix on seeds 42, 7, 99, 1234, 2026. Change the seed and
+check: every number in the app is computed live from the seed shown.
 
 ## The bot interface
 
@@ -140,7 +155,7 @@ game/index.html                     the five screens
 game/styles.css                     dark arena, amber Seat A, teal Seat B
 game/src/seeded-random.js           seed hashing, mulberry32, log hash
 game/src/duel-engine.js             orders, sealed bids, legs, totals, reasons
-game/src/reference-bots.js          Sprint, Marge, Taktik v1/v2, Zufall-fix, Sniper
+game/src/reference-bots.js          pro desk (Skalp, Maker, Regime) + six classics
 game/src/bot-interface.js           validateBot, registerBot, slider bot lab
 game/src/duel-log-export-import.js  exportDuelLogJson, importDuelLogJson, verify
 game/src/leaderboard-round-robin.js round-robin table, 3/1 league points
@@ -154,12 +169,12 @@ vendor/makefun-game.ts              make.fun's dossier library, unchanged
 
 ## Screenshots
 
-1. `1-arena.jpg` — live duel in progress, Marge vs Taktik v2, seed 42,
-   leg 1 order 17 (bids 18 vs 19), seed and log hash readable.
+1. `1-arena.jpg` — live duel in progress, Skalp vs Marge, seed 42,
+   leg 1 order 17 (equal bids at 18, Seat A priority), seed and hash readable.
 2. `2-replay.jpg` — the same duel replayed at leg 2 order 17, seats
    swapped, seed and hash large.
 3. `3-leaderboard.jpg` — round-robin table and bot roster, seed 42.
-4. `4-version-compare.jpg` — Taktik v1 vs v2, difference and the orders
+4. `4-version-compare.jpg` — Taktik v2 vs Skalp, difference and the orders
    where the result changed.
 
 ## License

@@ -37,12 +37,12 @@
   }
 
   function refreshBotSelects() {
-    botOptions($('arena-bot-x'), $('arena-bot-x').value || 'marge');
-    botOptions($('arena-bot-y'), $('arena-bot-y').value || 'taktik-v2');
-    botOptions($('replay-bot-x'), $('replay-bot-x').value || 'marge');
-    botOptions($('replay-bot-y'), $('replay-bot-y').value || 'taktik-v2');
-    botOptions($('compare-x'), $('compare-x').value || 'taktik-v1');
-    botOptions($('compare-y'), $('compare-y').value || 'taktik-v2');
+    botOptions($('arena-bot-x'), $('arena-bot-x').value || 'skalp');
+    botOptions($('arena-bot-y'), $('arena-bot-y').value || 'marge');
+    botOptions($('replay-bot-x'), $('replay-bot-x').value || 'skalp');
+    botOptions($('replay-bot-y'), $('replay-bot-y').value || 'marge');
+    botOptions($('compare-x'), $('compare-x').value || 'taktik-v2');
+    botOptions($('compare-y'), $('compare-y').value || 'skalp');
   }
 
   function showScreen(name) {
@@ -174,7 +174,9 @@
     } else if (!order.valid[seat]) {
       note.textContent = 'Invalid bid: ' + order.problems[seat] + ' — counts as a pass';
     } else {
-      note.textContent = 'Valid bid, beaten by the lower bid';
+      note.textContent = order.bids.A === order.bids.B
+        ? 'Valid bid, equal — Seat A tie priority decides'
+        : 'Valid bid, beaten by the lower bid';
     }
   }
 

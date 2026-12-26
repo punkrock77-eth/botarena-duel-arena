@@ -263,7 +263,7 @@ textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; font-siz
   font-size: 11.5px; letter-spacing: 0.8px; text-transform: uppercase;
   border-bottom: 2px solid var(--line);
 }
-.table td { padding: 7px 10px; border-bottom: 1px solid #1b2836; }
+.table td { padding: 5px 10px; border-bottom: 1px solid #1b2836; }
 .table tr.current td { background: rgba(255, 176, 32, 0.1); }
 .table tbody tr { cursor: default; }
 #replay-table tbody tr { cursor: pointer; }
@@ -304,9 +304,9 @@ footer {
   .replay-seed strong, .replay-hash strong { font-size: 32px; }
 }
 
-.bot-roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-.roster-card { background: #0d141c; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
-.roster-card h4 { margin: 0 0 3px; font-size: 16px; }
-.roster-card p { margin: 0; color: var(--muted); font-size: 13px; }
-.roster-card .roster-stat { margin-top: 7px; font-weight: 800; color: var(--amber); }
+.bot-roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+.roster-card { background: #0d141c; border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; }
+.roster-card h4 { margin: 0 0 2px; font-size: 14px; }
+.roster-card p { margin: 0; color: var(--muted); font-size: 11.5px; line-height: 1.3; }
+.roster-card .roster-stat { margin-top: 4px; font-weight: 800; color: var(--amber); }
 @media (max-width: 980px) { .bot-roster { grid-template-columns: 1fr; } }
